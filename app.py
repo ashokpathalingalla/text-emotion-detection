@@ -39,13 +39,7 @@ if st.button("🔍 Predict Emotion"):
         # Display result
         st.success(f"**Predicted Emotion:** {predicted_emotion}")
 
-        # Optionally show probabilities (if supported by model)
-        if hasattr(model, "predict_proba"):
-            proba = model.predict_proba(text_vectorized)[0]
-            emotion_probs = {emotion_map[i]: round(prob, 3) for i, prob in enumerate(proba)}
-            st.subheader("🔢 Prediction Probabilities:")
-            st.json(emotion_probs)
-
 # Footer
 st.markdown("---")
 st.caption("Developed with ❤️ using Streamlit and XGBoost")
+
